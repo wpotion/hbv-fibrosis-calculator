@@ -540,6 +540,16 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Footer Credit & Version */}
+        <footer className="mt-12 text-center text-xs text-slate-500 space-y-1 pb-6">
+          <p className="font-medium text-slate-600">
+            พัฒนาโดย พญ.อมลวรรณ มณีไชยวุฒิ
+          </p>
+          <p className="text-slate-400">
+            ver. 01
+          </p>
+        </footer>
       </main>
     </div>
   );
