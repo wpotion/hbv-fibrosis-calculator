@@ -12,19 +12,20 @@
   }
 }
 
-/* Custom Markdown Styles */
-.prose h1, .prose h2, .prose h3 {
-  @apply text-slate-800 font-bold;
-}
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
 
-.prose p {
-  @apply mb-4;
-}
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
-.prose ul {
-  @apply mb-4 list-disc pl-5;
-}
-
-.prose li {
-  @apply mb-1;
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
