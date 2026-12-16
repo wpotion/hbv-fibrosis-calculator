@@ -24,6 +24,7 @@ import {
   Printer,
 } from 'lucide-react';
 import { cn } from './lib/utils';
+import { ClinicalFooter } from './components/ClinicalFooter';
 import {
   CLINICAL_CONTENT,
   calculateLiverFibrosis,
@@ -218,21 +219,29 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-12 print:bg-white print:pb-0">
       {/* Header */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-10 print:hidden">
-        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="bg-emerald-600 p-2 rounded-lg">
-              <Stethoscope className="w-5 h-5 text-white" />
+      <header className="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 print:hidden">
+        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 bg-gradient-to-br from-emerald-600 to-teal-600 rounded-xl flex items-center justify-center text-white shadow-sm shrink-0">
+              <Stethoscope className="w-5 h-5" />
             </div>
-            <h1 className="font-bold text-lg tracking-tight text-slate-800">HBV Fibrosis Calculator</h1>
+            <div className="min-w-0">
+              <h1 className="font-extrabold tracking-tight text-slate-900 leading-tight text-sm sm:text-base truncate">
+                HBV Fibrosis Calculator
+              </h1>
+              <p className="text-[11px] text-slate-500 font-medium truncate">
+                APRI &amp; FIB-4 Clinical Assessment
+              </p>
+            </div>
           </div>
           <button
             type="button"
             onClick={handleReset}
-            className="p-2 text-slate-400 hover:text-emerald-600 transition-colors"
-            title="Reset"
+            className="text-xs font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-slate-100 transition-colors shrink-0"
+            title="เริ่มใหม่"
           >
-            <RefreshCw className="w-5 h-5" />
+            <RefreshCw className="w-3.5 h-3.5" />
+            เริ่มใหม่
           </button>
         </div>
       </header>
@@ -663,10 +672,7 @@ export default function App() {
         </AnimatePresence>
 
         {/* Footer Credit & Version */}
-        <footer className="mt-12 text-center text-xs text-slate-500 space-y-1 pb-6 print:mt-4 print:pb-0">
-          <p className="font-medium text-slate-600">พัฒนาโดย พญ.อมลวรรณ มณีไชยวุฒิ</p>
-          <p className="text-slate-400">ver. 01</p>
-        </footer>
+        <ClinicalFooter activeApp="hbv" version="1.1" />
       </main>
     </div>
   );
