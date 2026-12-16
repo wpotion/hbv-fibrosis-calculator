@@ -47,7 +47,7 @@ export function ClinicalFooter({
       <div className="text-xs text-slate-500 space-y-0.5">
         <p className="font-semibold text-slate-700">พัฒนาโดย พญ.อมลวรรณ มณีไชยวุฒิ</p>
         <p className="text-[11px] text-slate-400">
-          Dr. Amonwan Clinical Suite • ver. {version}
+          AM made it easy! • ver. {version}
         </p>
       </div>
     </footer>
